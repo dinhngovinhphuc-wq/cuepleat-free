@@ -670,12 +670,12 @@ async function output(){
  const blob=await Movie.encode(canvas,450,async t=>{await syncMedia(t);render(c,p,assets,t)},r=>{$('bar').value=r;$('progressText').textContent=Math.round(r*100)+'%  ·  Keep this tab open.'},()=>stop);
  working=false;
  dialog('Your video is ready','<p id="info"></p><a id="dl">Download MP4</a><button id="done" class="link">Back to editor</button>');
- $('info').textContent=canvas.width+' × '+canvas.height+'  ·  15 seconds  ·  '+(blob.size/1e6).toFixed(1)+' MB  ·  Silent';
+ $('info').textContent=canvas.width+' × '+canvas.height+'  ·  15 seconds  ·  '+(blob.size/1e6).toFixed(1)+' MB  ·  '+(window.cueMusic?'With music':'Silent');
  lastURL=URL.createObjectURL(blob);$('dl').href=lastURL;$('dl').download=safeName()+'.mp4';$('done').onclick=endTask
  }catch(e){endTask();if(stop)notice('Export canceled.');else{dialog('Could not export','<p id="reason"></p>');$('reason').textContent=e.message}}
  finally{canvas.width=1;preview()}
 }
-$('help').onclick=()=>dialog('Make a 15-second promo','<p><b>1. Brand</b> — Set a name, logo and color. Select Opening to rewrite the hook.</p><p><b>2. Overview</b> — Replace the example dashboard with your screenshot or clip.</p><p><b>3. Close-up</b> — Click a point on the small source image. Adjust the zoom and review the crop. Finish with your end card.</p><p><b>4. Export</b> — Check both aspect ratios, then export each one separately. Output is silent. Space plays or pauses. The first transport button returns to zero.</p><p><b>Project → Save project ZIP</b> keeps your original media and edits together. No autosave. Only share that ZIP with people allowed to see your source files.</p>');
+$('help').onclick=()=>dialog('Make a 15-second promo','<p><b>1. Brand</b> — Set a name, logo and color. Select Opening to rewrite the hook.</p><p><b>2. Overview</b> — Replace the example dashboard with your screenshot or clip.</p><p><b>3. Close-up</b> — Click a point on the small source image. Adjust the zoom and review the crop. Finish with your end card.</p><p><b>4. Export</b> — Check both aspect ratios, then export each one separately. Output is silent unless you add music. Space plays or pauses. The first transport button returns to zero.</p><p><b>Project → Save project ZIP</b> keeps your original media and edits together. No autosave. Only share that ZIP with people allowed to see your source files.</p>');
 $('project').onclick=()=>{$('menu').hidden=!$('menu').hidden};
 document.addEventListener('click',e=>{if(!e.target.closest('#project'))$('menu').hidden=true});
 $('save').onclick=()=>saveProject().catch(error);
